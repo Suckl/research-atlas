@@ -48,6 +48,7 @@
     - 高效架构：[Gated DeltaNet](papers/gated-deltanet.html)、[Kimi Linear](papers/kimi-linear.html)、[门控注意力](papers/gated-attention.html)
     - DeepSeek 系列：[V3 硬件反思](papers/deepseek-v3-hardware.html)、[V3.2（DSA）](papers/deepseek-v3-2.html)、[V4](papers/deepseek-v4.html)、[V4.1-Flash](papers/deepseek-v4-1-flash.html)、[条件记忆](papers/conditional-memory.html)
     - RL 训练系统：[AReaL](papers/areal.html)
+    - 2026-12：[MiniMax-M4 技术报告](papers/minimax-m4.html)（MSA2、KV 卸载到 SSD、多教师在线蒸馏）
 - 统一多模态：[视觉生成能扩展 UMM 的知识吗](papers/visual-generation-knowledge.html)
 - 扩散 LLM。每页的“结果的份量”写明和自回归模型比时对齐了什么（参数、训练 token、步数、批大小、对照系统）。
   - 噪声与目标：

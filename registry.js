@@ -2014,6 +2014,26 @@ window.ATLAS_REGISTRY = {
       "tldr": "DeepSeek 2026 年 9 月的 552B 多模态 MoE 模型，主题是把 KV 缓存压到极限：新注意力 CSA2 让 40 层里只有 4 层自己存全局 KV，并把它存成 FP4，每个 token 只要 890 字节（约为 V4-Flash 的 1/4），部署时再用近似的“SWA 有界重放”代替长期保存滑动窗口 KV，持久缓存降到约 1/8。前 20 层兼作“因果编码器”让预填充只算一半的层，但每一步压缩的精度代价，报告只给了定性说法、没有给消融数字。"
     },
     {
+      "id": "minimax-m4",
+      "track": "ai-infra",
+      "kind": "paper",
+      "lane": "arch",
+      "title": "MiniMax-M4",
+      "full_title": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
+      "authors": ["MiniMax"],
+      "org": "MiniMax",
+      "date": "2026-12",
+      "venue": "技术报告（预印本，GitHub 发布）",
+      "links": [
+        { "label": "GitHub", "url": "https://github.com/MiniMax-AI/MiniMax-M4" },
+        { "label": "技术报告 PDF", "url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf" },
+        { "label": "Hugging Face（MiniMaxAI，M4 权重尚未发布）", "url": "https://huggingface.co/MiniMaxAI" }
+      ],
+      "page": "papers/minimax-m4.html",
+      "reading": "papers/minimax-m4.html",
+      "tldr": "MiniMax 的 2.74T 总参数、66B 激活、1M 上下文的多模态 MoE：注意力换成 MSA2（128 个 query 头共用一个 256 维 KV 向量、16 个 token 一块挑 128 块、索引器提前两层选块），让运行时 KV 可以整份放到 SSD、每步只读回选中的块；后训练先在多个集群上并行训练 28 个领域专家，再用只看采样 token 的多教师在线蒸馏合成一个模型。报告称它在 30 个基准中 27 个领先所列开源模型、在昇腾 950DT 上每芯片 1,589 tps（每用户 100 tps），但编程上仍明显落后闭源模型，MSA2 与 SSD 卸载的代价没有给出测量，权重截至 2026-12-06 尚未发布。"
+    },
+    {
       "id": "eagle",
       "track": "ai-infra",
       "kind": "paper",
@@ -5893,6 +5913,7 @@ window.ATLAS_REGISTRY = {
     { "from": "deepseek-v3", "to": "engram", "label": "MoE 条件计算 → 条件记忆" },
     { "from": "nsa", "to": "minimax-sa", "label": "可训练稀疏注意力 → MiniMax 方案" },
     { "from": "deepseek-sparse-attention", "to": "minimax-sa", "label": "索引器 + KL 对齐训练" },
+    { "from": "minimax-sa", "to": "minimax-m4", "label": "MSA → MSA2 + KV 卸载到 SSD" },
     { "from": "eagle", "to": "dspark", "label": "特征层草稿 → 半自回归草稿" },
     { "from": "deepseek-v4", "to": "dsv41-flash", "label": "V4 → 极限 KV 压缩" },
     { "from": "flash-attention", "to": "flashinfer", "label": "从单算子到服务引擎" },
